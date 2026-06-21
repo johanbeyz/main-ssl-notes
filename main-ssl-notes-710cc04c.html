@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>麻将胡了 · 日常查询与对照手册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f2f7fa;
+            color: #1e2b3c;
+            line-height: 1.65;
+            padding: 20px 16px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* 蓝绿点缀色系 */
+        .accent-bg {
+            background: linear-gradient(145deg, #d9f0ec 0%, #b3dfd6 100%);
+        }
+        .accent-border {
+            border-left: 5px solid #2a9d8f;
+        }
+        .tag {
+            display: inline-block;
+            background: #2a9d8f20;
+            color: #2a9d8f;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            padding: 4px 12px;
+            border-radius: 30px;
+            border: 1px solid #2a9d8f40;
+        }
+
+        /* 标题与文字 */
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0b2b2b;
+            margin-bottom: 0.2em;
+        }
+        h1 span {
+            background: linear-gradient(135deg, #2a9d8f, #1d6d63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #1e3b3b;
+            margin: 1.6em 0 0.8em 0;
+            position: relative;
+            display: inline-block;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 40%;
+            height: 3px;
+            background: #2a9d8f;
+            border-radius: 4px;
+            margin-top: 6px;
+        }
+        h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e3b3b;
+            margin-bottom: 0.4em;
+        }
+        p {
+            margin-bottom: 1em;
+        }
+        .subhead {
+            font-size: 1.05rem;
+            color: #3c5a5a;
+            border-bottom: 1px dashed #b6d4cf;
+            padding-bottom: 0.8em;
+            margin-bottom: 1em;
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 18px;
+            margin: 1.4em 0 1em;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 18px;
+            box-shadow: 0 6px 18px rgba(0, 30, 30, 0.04);
+            transition: transform 0.1s ease, box-shadow 0.2s;
+            border: 1px solid #e2edeb;
+        }
+        .card:hover {
+            box-shadow: 0 10px 24px rgba(42, 157, 143, 0.10);
+            transform: translateY(-2px);
+        }
+        .card-icon {
+            font-size: 1.9rem;
+            line-height: 1;
+            margin-bottom: 10px;
+            color: #2a9d8f;
+        }
+        .card h3 {
+            margin-bottom: 0.3em;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #2b4a4a;
+        }
+
+        /* 场景块 —— 日常对照 */
+        .scene-section {
+            background: #ffffffde;
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 22px 20px;
+            margin: 2.2em 0;
+            border: 1px solid #d2e6e1;
+        }
+        .scene-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e3efec;
+        }
+        .scene-item:last-child {
+            border-bottom: none;
+        }
+        .scene-num {
+            background: #2a9d8f;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .scene-text {
+            flex: 1;
+        }
+        .scene-text strong {
+            color: #1d6d63;
+        }
+
+        /* 提示 & FAQ 摘要 */
+        .tip-box {
+            background: #e5f3f0;
+            border-radius: 24px;
+            padding: 22px 20px;
+            margin: 2em 0;
+            border: 1px solid #b7dbd3;
+        }
+        .tip-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .tip-box ul li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .tip-box ul li::before {
+            content: "·";
+            position: absolute;
+            left: 6px;
+            color: #2a9d8f;
+            font-weight: bold;
+            font-size: 1.6rem;
+            line-height: 0.8;
+        }
+        .faq-mini {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 18px;
+            margin: 1.8em 0;
+            border-left: 5px solid #2a9d8f;
+        }
+        .faq-mini details {
+            margin-bottom: 8px;
+            border-bottom: 1px solid #dcebe7;
+            padding: 10px 0;
+        }
+        .faq-mini details:last-child {
+            border-bottom: none;
+        }
+        .faq-mini summary {
+            font-weight: 500;
+            cursor: pointer;
+            color: #1d3b3b;
+            list-style: none;
+        }
+        .faq-mini summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-mini summary::before {
+            content: "▸ ";
+            color: #2a9d8f;
+            font-weight: 600;
+        }
+        .faq-mini details[open] summary::before {
+            content: "▾ ";
+        }
+        .faq-mini .answer {
+            padding: 12px 10px 4px 10px;
+            font-size: 0.95rem;
+            color: #2d4f4f;
+        }
+
+        /* 链接样式 */
+        a {
+            color: #1d6d63;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #2a9d8f80;
+            transition: border 0.15s;
+        }
+        a:hover {
+            border-bottom: 2px solid #2a9d8f;
+        }
+
+        /* 可信提示条 */
+        .notice-strip {
+            background: #d4e9e4;
+            border-radius: 50px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            font-size: 0.92rem;
+            margin: 1.8em 0 0.8em;
+            color: #1b4d45;
+        }
+        .notice-strip .badge {
+            background: #2a9d8f;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* 响应式 */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .scene-item {
+                flex-direction: column;
+                gap: 6px;
+            }
+            .scene-num {
+                width: 26px;
+                height: 26px;
+                font-size: 0.75rem;
+            }
+            .container {
+                padding: 0 2px;
+            }
+        }
+        @media (min-width: 600px) {
+            .scene-section {
+                padding: 28px 26px;
+            }
+        }
+
+        footer {
+            margin-top: 2.8em;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #607d7a;
+            border-top: 1px solid #caddd8;
+            padding-top: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- hero 摘要 -->
+        <header style="margin-bottom: 0.8em;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px;">
+                <span class="tag">📖 日常查询</span>
+                <span class="tag">🧩 对照笔记</span>
+            </div>
+            <h1>麻将胡了<span> · 规则与延伸</span></h1>
+            <p class="subhead">
+                一份面向爱好者的轻量资料页 —— 从规则浏览、术语对照到玩法延伸，方便你在思考牌局时随手查阅。
+            </p>
+        </header>
+
+        <!-- 亮点卡片网格：产品说明视角 -->
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">🀄</div>
+                <h3>摘要速览</h3>
+                <p>集成常见役种、番数速查与基本牌型结构。适合开局前扫一眼，或与朋友讨论时快速对照。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📌</div>
+                <h3>亮点梳理</h3>
+                <p>突出「立直·一发·门清」等核心组合，并整理了部分地方役种差异，助你厘清不同规则下的计分习惯。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧠</div>
+                <h3>使用建议</h3>
+                <p>可将本页作为延伸阅读的起点，配合实例牌谱或对局记录来加深理解。不替代完整规则手册。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔍</div>
+                <h3>延伸查阅</h3>
+                <p>对特定役种或计法有疑问时，建议结合多个信息来源交叉参考。主站 <a href="https://main-ssl-mahjong.com">麻将胡了</a> 提供更多背景内容。</p>
+            </div>
+        </div>
+
+        <!-- 场景：日常查询、对照、延伸阅读 -->
+        <div class="scene-section">
+            <h2 style="margin-top: 0; display: block;">📋 从日常场景出发</h2>
+            <div class="scene-item">
+                <div class="scene-num">1</div>
+                <div class="scene-text">
+                    <strong>查询 · 牌型确认</strong>
+                    <p>遇到不熟悉的组合（如四暗刻、大车轮），直接检索对应条目，省去翻书或反复搜索的麻烦。</p>
+                </div>
+            </div>
+            <div class="scene-item">
+                <div class="scene-num">2</div>
+                <div class="scene-text">
+                    <strong>对照 · 规则版本</strong>
+                    <p>不同地区（日本、中国、欧洲）的麻将在符数计算、食替限制上存在差异。本页整理了主流差异点，方便横向对比。</p>
+                </div>
+            </div>
+            <div class="scene-item">
+                <div class="scene-num">3</div>
+                <div class="scene-text">
+                    <strong>延伸 · 阅读与思考</strong>
+                    <p>从基础役种延伸到复合打点、防守判断。可配合 <a href="https://main-ssl-mahjong.com">麻将胡了</a> 上的专题文章进一步理解概率与打点期望。</p>
+                </div>
+            </div>
+            <div class="scene-item">
+                <div class="scene-num">4</div>
+                <div class="scene-text">
+                    <strong>记录 · 个人注释</strong>
+                    <p>建议将常错或易忘的役种标记出来，形成属于你自己的对照手册 —— 毕竟最有效的工具是贴合自己习惯的那一版。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 特点 + 使用建议（混排） -->
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; margin: 1.6em 0;">
+            <div style="flex: 1 1 200px; background: white; border-radius: 24px; padding: 20px; border: 1px solid #d3e7e1;">
+                <h3 style="margin-top: 0;">🧩 内容特点</h3>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="padding: 5px 0; border-bottom: 1px solid #e7f1ee;">· 役种解释偏向实用，去冗杂</li>
+                    <li style="padding: 5px 0; border-bottom: 1px solid #e7f1ee;">· 附有简易番数折算参考</li>
+                    <li style="padding: 5px 0;">· 按「牌型·役种·防守」三层组织</li>
+                </ul>
+            </div>
+            <div style="flex: 1 1 200px; background: white; border-radius: 24px; padding: 20px; border: 1px solid #d3e7e1;">
+                <h3 style="margin-top: 0;">📘 使用建议</h3>
+                <p style="font-size: 0.95rem;">首次使用可从头到尾通读章节摘要；日常查询时利用关键词定位。若发现与主流规则有出入，你可以参考 <a href="https://main-ssl-mahjong.com">麻将胡了</a> 上的详细说明，并结合当地通用规则调整。</p>
+            </div>
+        </div>
+
+        <!-- 可信但克制的访问说明 / 提示 -->
+        <div class="tip-box">
+            <h3 style="margin-top: 0; display: inline-block;">📌 关于本页与延伸访问</h3>
+            <ul>
+                <li>所有内容均基于公开的麻将规则整理，仅供参考学习，不构成专业指导。</li>
+                <li>牌局瞬息万变，请以实际对局及所在团体规则为准。本页不做绝对正确承诺。</li>
+                <li>如需了解更完整的役种列表、计分实例或历史演变，可以前往 <a href="https://main-ssl-mahjong.com">麻将胡了</a> 浏览延伸材料。</li>
+                <li>建议搭配官方规则文档或权威书籍一起使用，避免单一信息源带来的偏差。</li>
+            </ul>
+        </div>
+
+        <!-- FAQ 摘要 -->
+        <div class="faq-mini">
+            <h3 style="margin-top: 0; display: inline-block;">❓ 常见问题摘要</h3>
+            <details>
+                <summary>「麻将胡了」中的役种列表包含所有地方规则吗？</summary>
+                <div class="answer">不包含全部。主要收录日本麻将（立直）常用役种，并标注了一部分中国麻将（国标/民间）及欧洲麻将的常见役种。地方特殊役种（如「红孔雀」「大七星」等）需要另行查阅专项资料。</div>
+            </details>
+            <details>
+                <summary>这里的内容会频繁更新吗？</summary>
+                <div class="answer">会随规则共识变化做补充，但并非实时更新。建议关注主站 <a href="https://main-ssl-mahjong.com">麻将胡了</a> 的更新日志，那里会发布版本变更说明。</div>
+            </details>
+            <details>
+                <summary>我能否将这些内容用作教学或分享？</summary>
+                <div class="answer">可以，请注明来源并保持内容原意。不建议截取片段误导他人。商业用途前请联络站点管理者。</div>
+            </details>
+        </div>
+
+        <!-- 可信提示条 (第二次出现，更低调) -->
+        <div class="notice-strip">
+            <span class="badge">📎 说明</span>
+            <span>本页为参考资料汇编，不涉及线上对局、充值或竞技排名。所有外部链接（包括 <a href="https://main-ssl-mahjong.com">麻将胡了</a>）均以知识延伸为目的。</span>
+        </div>
+
+        <footer>
+            页面内容开放参考 · 日常更新视情况而定 <span style="display: inline-block; background: #b0d6cf; width: 8px; height: 8px; border-radius: 8px; margin: 0 6px;"></span> 设计基调 · 蓝绿网格
+        </footer>
+    </div>
+</body>
+</html>
